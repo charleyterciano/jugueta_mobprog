@@ -1,0 +1,2 @@
+# LAB ACTIVITY 1 DISCUSSION
+I made the post image optional in newsfeed_card.dart so a single card layout supports posts with or without photos. The build method checks if an image path is provided, rendering it below the text with full width, rounded corners, and a fixed height—or omitting it cleanly with no extra space when absent. A missing file falls back to a grey "Post image" box instead of crashing. In newsfeed_screen.dart, the first post is text-only while the second post includes an image.
