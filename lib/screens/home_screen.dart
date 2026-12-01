@@ -1,10 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import '../constants.dart';
 import 'newsfeed_screen.dart';
-
-// The main screen: a "facebook" app bar and a bottom navigation bar
-// (Home, Notifications). Tapping Home shows the newsfeed.
+import 'notification_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -14,44 +10,39 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  int _selectedIndex = 0;
+  int _currentIndex = 0;
 
-  static const List<Widget> _pages = <Widget>[
-    NewsFeedScreen(),
-    Center(child: Text('Notifications')),
+  final List<String> _titles = ['Home', 'Notifications', 'Messages', 'Profile'];
+
+  final List<Widget> _screens = [
+    const NewsFeedScreen(),
+    const NotificationScreen(),
+    const Center(child: Text('Messages')),
+    const Center(child: Text('Profile')),
   ];
-
-  void _onItemTapped(int index) {
-    setState(() {
-      _selectedIndex = index;
-    });
-  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text(
-          'facebook',
-          style: TextStyle(
-            color: AppColors.facebookBlue,
-            fontSize: 28.sp,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-      ),
-      body: IndexedStack(index: _selectedIndex, children: _pages),
+      appBar: AppBar(title: Text(_titles[_currentIndex])),
+      body: _screens[_currentIndex],
       bottomNavigationBar: BottomNavigationBar(
-        items: const <BottomNavigationBarItem>[
+        currentIndex: _currentIndex,
+        type: BottomNavigationBarType.fixed,
+        onTap: (index) {
+          setState(() {
+            _currentIndex = index;
+          });
+        },
+        items: const [
           BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
           BottomNavigationBarItem(
             icon: Icon(Icons.notifications),
             label: 'Notifications',
           ),
+          BottomNavigationBarItem(icon: Icon(Icons.message), label: 'Messages'),
+          BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
         ],
-        currentIndex: _selectedIndex,
-        selectedItemColor: AppColors.facebookBlue,
-        onTap: _onItemTapped,
       ),
     );
   }

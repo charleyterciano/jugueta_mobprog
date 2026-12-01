@@ -25,12 +25,15 @@ class MyApp extends StatelessWidget {
         return MaterialApp(
           debugShowCheckedModeBanner: false,
           scrollBehavior: const _CleanScrollBehavior(),
-          title: 'Facebook',
+          title: 'Picxel',
           theme: ThemeData(
-            primaryColor: AppColors.facebookBlue,
-            scaffoldBackgroundColor: AppColors.background,
+            brightness: Brightness.dark, // makes default text white
+            primaryColor: AppColors.picxelOrange,
+            scaffoldBackgroundColor: AppColors.black,
+            cardColor: AppColors.surface,
             appBarTheme: const AppBarTheme(
-              backgroundColor: AppColors.white,
+              backgroundColor: AppColors.picxelOrange,
+              foregroundColor: AppColors.black,
               elevation: 1,
             ),
           ),
