@@ -33,7 +33,7 @@ class NewsFeedCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Card(
       margin: EdgeInsets.symmetric(vertical: 8.h, horizontal: 8.w),
-      color: AppColors.white,
+      color: AppColors.surface,
       child: Padding(
         padding: EdgeInsets.all(12.w),
         child: Column(
@@ -59,7 +59,11 @@ class NewsFeedCard extends StatelessWidget {
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    CustomText(text: authorName, fontWeight: FontWeight.bold),
+                    CustomText(
+                      text: authorName,
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.white,
+                    ),
                     CustomText(text: date, fontSize: 13, color: AppColors.grey),
                   ],
                 ),
@@ -68,8 +72,8 @@ class NewsFeedCard extends StatelessWidget {
               ],
             ),
             SizedBox(height: 10.h),
+            CustomText(text: text, color: AppColors.white),
             // Post text.
-            CustomText(text: text),
             SizedBox(height: 10.h),
             // Post image, shown only when the post has one.
             // TODO (Enhancement 1): Use a widget for the area of images.
@@ -104,11 +108,11 @@ class NewsFeedCard extends StatelessWidget {
               children: [
                 const Icon(
                   Icons.thumb_up,
-                  color: AppColors.facebookBlue,
+                  color: AppColors.picxelOrange,
                   size: 18,
                 ),
                 SizedBox(width: 4.w),
-                CustomText(text: '$likes'),
+                CustomText(text: '$likes', color: AppColors.white),
                 const Spacer(),
                 const CustomText(
                   text: '42 Comments   5 Shares',
@@ -117,7 +121,7 @@ class NewsFeedCard extends StatelessWidget {
                 ),
               ],
             ),
-            const Divider(),
+            const Divider(color: AppColors.lightGrey), // add color
             // Like, Comment, and Share buttons.
             // TODO (Enhancement 3): Change the like and comment icon
             // buttons into widget-based buttons. They are already

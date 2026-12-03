@@ -1,2 +1,7 @@
 # LAB ACTIVITY 1 DISCUSSION
 I made the post image optional in newsfeed_card.dart so a single card layout supports posts with or without photos. The build method checks if an image path is provided, rendering it below the text with full width, rounded corners, and a fixed height—or omitting it cleanly with no extra space when absent. A missing file falls back to a grey "Post image" box instead of crashing. In newsfeed_screen.dart, the first post is text-only while the second post includes an image.
+
+# LAB ACTIVITY 2 DISCUSSION
+I built the posts from a list of Post objects, so each NewsFeedCard gets its own author, date, text, likes and optional image (null if none). The notifications use a list too, shown as one Notification widget per row in a ListView. The challenges were overflow, which I fixed by replacing the Column with a ListView, and the Notification name clashing with a Flutter class, which I fixed by importing it as notif.
+
+For the enhancements, I added dates, a dynamic AppBar title, Messages and Profile tabs, and my own app name. Changing the colors was the hardest part because many widgets share the same color names in AppColors, so changing one color also changed other features and I got confused. I fixed it by changing one color at a time and checking the screens after each change.
