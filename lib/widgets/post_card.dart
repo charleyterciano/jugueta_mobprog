@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
+import 'app_image.dart';
 import 'custom_text.dart';
 
 // One post in the newsfeed: avatar, name, date, post text,
@@ -9,8 +10,8 @@ import 'custom_text.dart';
 // Enhancement 2: the avatar uses a profile image.
 // Enhancement 3: the like and comment buttons are widgets.
 
-class NewsFeedCard extends StatelessWidget {
-  const NewsFeedCard({
+class PostCard extends StatelessWidget {
+  const PostCard({
     super.key,
     required this.authorName,
     required this.date,
@@ -33,7 +34,7 @@ class NewsFeedCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Card(
       margin: EdgeInsets.symmetric(vertical: 8.h, horizontal: 8.w),
-      color: AppColors.white,
+      color: AppColors.surface,
       child: Padding(
         padding: EdgeInsets.all(12.w),
         child: Column(
@@ -42,24 +43,30 @@ class NewsFeedCard extends StatelessWidget {
             // Avatar, name, and date.
             Row(
               children: [
-                // TODO (Enhancement 2): Use or change the avatar for the
-                // user profile image. Replace the icon below with a
-                // CircleAvatar using an AssetImage or NetworkImage.
+                // CHANGE 1: the avatar now handles asset images, network
+                // images, and empty values.
                 CircleAvatar(
                   radius: 20.r,
                   backgroundColor: AppColors.lightGrey,
-                  backgroundImage: avatarAsset != null
-                      ? AssetImage(avatarAsset!)
-                      : null,
-                  child: avatarAsset == null
+                  child: (avatarAsset == null || avatarAsset!.trim().isEmpty)
                       ? const Icon(Icons.person, color: AppColors.grey)
-                      : null,
+                      : ClipOval(
+                          child: AppImage(
+                            path: avatarAsset,
+                            width: 40.r,
+                            height: 40.r,
+                          ),
+                        ),
                 ),
                 SizedBox(width: 10.w),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    CustomText(text: authorName, fontWeight: FontWeight.bold),
+                    CustomText(
+                      text: authorName,
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.white,
+                    ),
                     CustomText(text: date, fontSize: 13, color: AppColors.grey),
                   ],
                 ),
@@ -68,34 +75,19 @@ class NewsFeedCard extends StatelessWidget {
               ],
             ),
             SizedBox(height: 10.h),
+            CustomText(text: text, color: AppColors.white),
             // Post text.
-            CustomText(text: text),
             SizedBox(height: 10.h),
-            // Post image, shown only when the post has one.
-            // TODO (Enhancement 1): Use a widget for the area of images.
-            // The Image widget shows the image only when imageAsset
-            // is not null. See: Image class, widgets library, Dart API.
-            // If the image file is missing, a grey placeholder shows.
-            if (imageAsset != null)
+            // CHANGE 2: the post image handles asset images, network
+            // images, and broken or empty values (grey fallback).
+            // It shows only when the post has an image value.
+            if (imageAsset != null && imageAsset!.trim().isNotEmpty)
               ClipRRect(
                 borderRadius: BorderRadius.circular(8.r),
-                child: Image.asset(
-                  imageAsset!,
+                child: AppImage(
+                  path: imageAsset,
                   width: double.infinity,
                   height: 200.h,
-                  fit: BoxFit.cover,
-                  errorBuilder: (context, error, stackTrace) {
-                    return Container(
-                      width: double.infinity,
-                      height: 200.h,
-                      color: AppColors.lightGrey,
-                      alignment: Alignment.center,
-                      child: const CustomText(
-                        text: 'Post image',
-                        color: AppColors.grey,
-                      ),
-                    );
-                  },
                 ),
               ),
             SizedBox(height: 10.h),
@@ -104,11 +96,11 @@ class NewsFeedCard extends StatelessWidget {
               children: [
                 const Icon(
                   Icons.thumb_up,
-                  color: AppColors.facebookBlue,
+                  color: AppColors.picxelOrange,
                   size: 18,
                 ),
                 SizedBox(width: 4.w),
-                CustomText(text: '$likes'),
+                CustomText(text: '$likes', color: AppColors.white),
                 const Spacer(),
                 const CustomText(
                   text: '42 Comments   5 Shares',
@@ -117,11 +109,8 @@ class NewsFeedCard extends StatelessWidget {
                 ),
               ],
             ),
-            const Divider(),
+            const Divider(color: AppColors.lightGrey), // add color
             // Like, Comment, and Share buttons.
-            // TODO (Enhancement 3): Change the like and comment icon
-            // buttons into widget-based buttons. They are already
-            // widgets below; style them to match the example output.
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [

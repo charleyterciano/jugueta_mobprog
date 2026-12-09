@@ -11,7 +11,7 @@ class CustomText extends StatelessWidget {
     required this.text,
     this.fontSize = 15,
     this.fontWeight = FontWeight.normal,
-    this.color = Colors.black,
+    this.color = const Color.fromARGB(255, 255, 255, 255),
   });
 
   final String text;
