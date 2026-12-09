@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'newsfeed_screen.dart';
 import 'notification_screen.dart';
+import 'profile_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -18,7 +19,7 @@ class _HomeScreenState extends State<HomeScreen> {
     const NewsFeedScreen(),
     const NotificationScreen(),
     const Center(child: Text('Messages')),
-    const Center(child: Text('Profile')),
+    const ProfileScreen(),
   ];
 
   @override

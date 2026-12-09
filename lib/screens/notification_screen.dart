@@ -1,4 +1,4 @@
-import '../widgets/notification.dart' as notif;
+import '../widgets/custom_info.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -15,16 +15,19 @@ class _NotificationScreenState extends State<NotificationScreen> {
       'name': 'Harry Roque',
       'post': 'a new photo',
       'description': 'Harry shared a photo from the beach.',
+      'imageUrl': 'assets/images/harry.jpg',
     },
     {
       'name': 'Mami Oni',
       'post': 'a status',
       'description': 'Mami Oni updated her status.',
+      'imageUrl': 'assets/images/avatar.jpg',
     },
     {
       'name': 'Rovelyn Baterbonia',
       'post': 'a video',
       'description': 'Rovelyn uploaded a video.',
+      'imageUrl': 'assets/images/rovelyn.png',
     },
     {
       'name': 'Kuya Will',
@@ -123,10 +126,11 @@ class _NotificationScreenState extends State<NotificationScreen> {
         separatorBuilder: (context, index) => const Divider(),
         itemBuilder: (context, index) {
           final n = notifications[index];
-          return notif.Notification(
+          return CustomInformation(
             name: n['name']!,
-            post: n['post']!,
+            post: 'Posted: ${n['post']}',
             description: n['description']!,
+            imageUrl: n['imageUrl'],
           );
         },
       ),

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../widgets/newsfeed_card.dart';
+import '../widgets/post_card.dart';
 
 // The newsfeed: a list of two posts.
 // TODO: Post 1 is YOUR post. Replace 'Your Name' with your own name
@@ -129,7 +129,7 @@ class _NewsFeedScreenState extends State<NewsFeedScreen> {
       itemCount: _posts.length,
       itemBuilder: (context, index) {
         final post = _posts[index];
-        return NewsFeedCard(
+        return PostCard(
           authorName: post.authorName,
           date: post.date,
           text: post.text,
